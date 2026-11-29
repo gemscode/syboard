@@ -1,11 +1,11 @@
 ---
-version: 0.2.0
-updated: 2026-11-27
+version: 0.3.0
+updated: 2026-11-29
 ---
 
 # Installation
 
-Version 0.2.0 · Updated November 27, 2026
+Version 0.3.0 · Updated November 29, 2026
 
 `syboard` is a single executable with no dependencies. Install it on the computer you work from; it reaches each node over SSH.
 
@@ -61,7 +61,7 @@ python3 -m pip install git+https://github.com/gemscode/syboard
 syboard --version
 ```
 
-It prints the version, for example `syboard 0.2.0`.
+It prints the version, for example `syboard 0.3.0`.
 
 ## Upgrade
 

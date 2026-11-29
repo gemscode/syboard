@@ -1,12 +1,13 @@
 ---
-version: 0.2.0
+version: 0.3.0
+updated: 2026-11-29
 ---
 
 # CLI reference
 
-Version 0.2.0 · Generated from the `syboard` command's own parser by `scripts/gen_docs_reference.py`.
+Version 0.3.0 · Updated November 29, 2026 · Generated from the `syboard` command's own parser by `scripts/gen_docs_reference.py`.
 
-The `syboard` command has two command groups: `node` works on a node's machine over SSH, and `cloud` reads a Hetzner Cloud server. Every command prints text, or JSON with `--json`. `syboard --version` prints the version, and `syboard <command> --help` prints a command's help.
+The `syboard` command has three command groups: `node` works on a node's machine over SSH, `cloud` reads a Hetzner Cloud server, and `catalog` reads the harness's catalog that ships inside `syboard`. Every command prints text, or JSON with `--json`. `syboard --version` prints the version, and `syboard <command> --help` prints a command's help.
 
 ## Commands
 
@@ -17,6 +18,8 @@ The `syboard` command has two command groups: `node` works on a node's machine o
 | `syboard node verify` | Check the node against its checklist: each module present, running and working (read only) | `syboard node verify 203.0.113.10 --ssh-key ~/.ssh/my-node --name node-1` |
 | `syboard node journal` | The machine's own log over a window (read only) | `syboard node journal 203.0.113.10 --ssh-key ~/.ssh/my-node --since "2026-01-31 08:50:00" --until "2026-01-31 09:10:00"` |
 | `syboard cloud` | A Hetzner Cloud server's status, firewalls, actions and graphs (read only) | `syboard cloud node-1 --what server` |
+| `syboard catalog list` | List the harness's functions and processes, or one kind of them (read only) | `syboard catalog list --kind check` |
+| `syboard catalog show` | One function or process in full: what it does, how it is called, its effect, its checks and what uses it (read only) | `syboard catalog show node deploy` |
 
 ## Options of each command
 
@@ -122,14 +125,42 @@ usage: syboard cloud [-h] [--what {all,server,actions,metrics}]
 | `--env-file <env-file>` | a .env file that holds HETZNER_API_KEY (default: the environment variable) |  |  |
 | `--json` | print JSON |  |  |
 
+### syboard catalog list
+
+List the harness's functions and processes, or one kind of them (read only).
+
+```
+usage: syboard catalog list [-h] [--kind {cli,kernel,step,check,job,process}]
+                            [--json]
+```
+
+| Option | Description | Required | Default |
+|---|---|---|---|
+| `--kind <kind>` | only the entries of this kind; one of `cli`, `kernel`, `step`, `check`, `job`, `process` |  |  |
+| `--json` | print JSON |  |  |
+
+### syboard catalog show
+
+One function or process in full: what it does, how it is called, its effect, its checks and what uses it (read only).
+
+```
+usage: syboard catalog show [-h] [--json] id [id ...]
+```
+
+| Option | Description | Required | Default |
+|---|---|---|---|
+| `<id>` | the entry's id (such as cli.node-deploy), its name (node deploy) or its id without the kind | yes |  |
+| `--json` | print JSON |  |  |
+
 ## Exit codes
 
 | Code | Meaning |
 |---|---|
-| `0` | The command did what it was asked: the plan was shown, every install step is done, every check passed, or the log or server was read. |
-| `1` | The command was refused or failed: a missing SSH key, an invalid name, a machine below the minimum, a check that did not pass, a machine that did not answer, or records that could not be written. The reason is printed on standard error. |
+| `0` | The command did what it was asked: the plan was shown, every install step is done, every check passed, the log or server was read, or the catalog was shown. |
+| `1` | The command was refused or failed: a missing SSH key, an invalid name, a machine below the minimum, a check that did not pass, a machine that did not answer, records that could not be written, or a catalog entry that does not exist. The reason is printed on standard error. |
 | `2` | The command line itself was wrong: an unknown command or a missing required option. |
 | `130` | Interrupted with Ctrl-C. |
+| `141` | The program reading the output stopped early, for example `head` after `syboard catalog list --json`. Nothing is printed on standard error. |
 
 ## Environment
 

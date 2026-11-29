@@ -1,11 +1,11 @@
 ---
-version: 0.2.0
+version: 0.3.0
 updated: 2026-11-27
 ---
 
 # Troubleshooting
 
-Version 0.2.0 · Updated November 27, 2026
+Version 0.3.0 · Updated November 27, 2026
 
 `syboard` prints the reason for every error on standard error, starting with `syboard:`, and exits with `1`. This page lists the
 errors you are most likely to see and how to fix them.

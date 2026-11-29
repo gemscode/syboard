@@ -1,8 +1,8 @@
 # Syboard
 
-Syboard is a governed agent harness that runs on NATS and Elasticsearch. Version 0.2 ships its **node tools**: one
-command, `syboard`, that prepares a Linux machine to be a Syboard node, checks the node against its checklist and lets you
-look at it when something goes wrong.
+Syboard is a governed agent harness that runs on NATS and Elasticsearch. Version 0.3 ships its **node tools** and the
+**harness's catalog**: one command, `syboard`, that prepares a Linux machine to be a Syboard node, checks the node against its
+checklist, lets you look at it when something goes wrong, and lists what the harness does.
 
 | Command | What it does | Changes the machine |
 |---|---|---|
@@ -11,8 +11,11 @@ look at it when something goes wrong.
 | `syboard node verify` | Checks the node against its checklist: each module present, running and working | No |
 | `syboard node journal` | Reads the machine's own log over a time window | No |
 | `syboard cloud` | Reads a Hetzner Cloud server's status, firewalls, actions and graphs | No |
+| `syboard catalog list` | Lists the harness's 166 functions and the four processes of a node's lifecycle | No |
+| `syboard catalog show` | Prints one function or process in full: what it does, how it is called, its checks, and what reaches or calls it | No |
 
-The governance, the node registry, the agents and the views come in later releases.
+The harness itself (the governance, the node registry, the agents and the views) comes in later releases; `syboard catalog`
+already lists its functions and the processes that take a node from a bare machine to a verified node.
 
 ## Install
 
@@ -170,6 +173,26 @@ default all). The graphs cover `--start` to `--end` in UTC (default: the last ho
 Hetzner returns the network and disk graphs at five-minute steps). The token comes from `HETZNER_API_KEY` in the
 environment, or from a `.env` file given with `--env-file`. A Read token is enough.
 
+### `syboard catalog list` and `syboard catalog show ID`
+
+The harness's catalog, which ships inside `syboard`: every function of the harness and the four processes of a node's lifecycle.
+It reads nothing but the catalog itself, so it works offline and changes nothing.
+
+`list` prints one line per entry, grouped by kind: `cli` (the harness's commands), `kernel` (the kernel's contracts, each a
+request on NATS), `step` (the install steps), `check` (the checks of node verify), `job` (the jobs the node's job bridge serves)
+and `process` (the processes of a node's lifecycle). `--kind KIND` lists one kind.
+
+`show` prints one entry in full. A command shows its usage and options, its effect, preconditions, records, permissions and exit
+codes; a check its levels and modules; a process its parts, states and flows. An entry ends with the functions its code can reach,
+the functions that reach it and the process states that call it, when there are any. An entry is found by its id
+(`cli.node-deploy`), its name (`node deploy`) or its id without the kind (`node-deploy`), in any case.
+
+```bash
+syboard catalog list --kind check
+syboard catalog show node deploy
+syboard catalog show process.node_lifecycle
+```
+
 ## Security
 
 - No key or token is ever printed, logged or written to disk by `syboard`. Tokens travel only in request headers.
@@ -190,6 +213,7 @@ git clone https://github.com/gemscode/syboard && cd syboard
 python tests/test_node.py      # the node tools against a test machine made of stub programs
 python tests/test_cloud.py     # the cloud reads against a local stand-in for the Hetzner API
 python tests/test_verify.py    # node verify on the test machine, and on survey outputs with one fault each
+python tests/test_catalog.py   # the harness's catalog and syboard catalog
 python scripts/leak_scan.py    # no keys, tokens or private key blocks in the repository
 python -m syboard --help       # run from the source tree (with PYTHONPATH=src)
 ```

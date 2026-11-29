@@ -1,11 +1,11 @@
 ---
-version: 0.2.0
+version: 0.3.0
 updated: 2026-11-27
 ---
 
 # Quickstart
 
-Version 0.2.0 · Updated November 27, 2026
+Version 0.3.0 · Updated November 27, 2026
 
 In this quickstart you turn a fresh Debian 13 machine into a Syboard node and check that it works. It takes four commands; most of
 the time goes to downloading Docker and the stores' images.

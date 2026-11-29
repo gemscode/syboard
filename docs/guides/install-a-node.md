@@ -1,11 +1,11 @@
 ---
-version: 0.2.0
+version: 0.3.0
 updated: 2026-11-27
 ---
 
 # Install a node
 
-Version 0.2.0 · Updated November 27, 2026
+Version 0.3.0 · Updated November 27, 2026
 
 A Syboard node is a Debian 13 machine that runs the node's stores under Docker: Elasticsearch 8.15.0, Apache AGE (PostgreSQL 16),
 NATS 2.10 with JetStream, and Redis. This guide assesses a machine, then installs the node on it.

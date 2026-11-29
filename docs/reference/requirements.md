@@ -1,10 +1,11 @@
 ---
-version: 0.2.0
+version: 0.3.0
+updated: 2026-11-29
 ---
 
 # Node requirements and checklist
 
-Version 0.2.0 · Generated from `src/syboard/resources.py` by `scripts/gen_docs_reference.py`.
+Version 0.3.0 · Updated November 29, 2026 · Generated from `src/syboard/resources.py` by `scripts/gen_docs_reference.py`.
 
 ## Requirements
 

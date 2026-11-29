@@ -3,10 +3,27 @@
 The changes in each version of Syboard's node tools, newest first. Each version is tagged `vX.Y.Z`, and the release of that tag
 carries the executables with their SHA-256.
 
-## Unreleased
+## 0.3.0 (2026-11-29)
 
 ### Added
 
+- `syboard catalog list` and `syboard catalog show ID`: the harness's catalog, read only and offline. It lists every function of
+  the Syboard harness, 166 of them (44 commands, 45 kernel contracts on NATS, 34 install steps, 35 checks of node verify and 8 jobs),
+  with what each does, how it is called, its effect, its preconditions, permissions and exit codes, the checks' levels and modules,
+  and the functions its code can reach. It also carries the four processes of a node's lifecycle as published definitions: the
+  macro process with its eight parts and the three part processes, each with its states and flows. `list --kind` shows one kind;
+  `show` finds an entry by its id (`cli.node-deploy`), its name (`node deploy`) or its id without the kind (`node-deploy`), in any
+  case, and adds the functions that reach it and the process states that call it. Both accept `--json`. The catalog is embedded in
+  `src/syboard/catalog_data.py`, generated from the harness's own catalog.
+- Exit code 141 when the program reading the output stops early (for example `syboard catalog list --json | head`), with nothing
+  printed on standard error.
+- `tests/test_catalog.py`: the catalog's counts, fields and descriptions, every function an entry reaches present, the checks'
+  levels and modules, the permissions against the effects, each process a whole state machine whose parts run catalog steps, no
+  person, address, domain, folder, file, card id, chat handle or loopback port in its texts, and the commands with the network shut
+  off. CI and the release run it, and CI also runs the tests on Python 3.10.
+- The documentation's catalog reference, `docs/reference/catalog.md`, generated from the catalog; the guide
+  `docs/guides/read-the-catalog.md`; and the explanation `docs/concepts/harness-and-lifecycle.md`. The generated pages carry the
+  date of their release.
 - The documentation in `docs/`: an overview, a quickstart, the installation, guides to install, verify and read a node, the CLI
   reference, the node's requirements and checklist, troubleshooting and these release notes, with `mkdocs.yml` to build it as a
   site. `scripts/gen_docs_reference.py` writes the reference pages and the release notes from the code; with `--check` it fails when
