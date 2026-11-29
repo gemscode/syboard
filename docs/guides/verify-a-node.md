@@ -1,11 +1,11 @@
 ---
-version: 0.2.0
+version: 0.3.0
 updated: 2026-11-27
 ---
 
 # Verify a node
 
-Version 0.2.0 · Updated November 27, 2026
+Version 0.3.0 · Updated November 27, 2026
 
 `syboard node verify` checks a node against its checklist and changes nothing on it. Use it after an install, after a restart, or
 whenever something looks wrong.

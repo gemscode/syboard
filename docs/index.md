@@ -1,19 +1,19 @@
 ---
-version: 0.2.0
-updated: 2026-11-27
+version: 0.3.0
+updated: 2026-11-29
 ---
 
 # Syboard documentation
 
-Version 0.2.0 · Updated November 27, 2026
+Version 0.3.0 · Updated November 29, 2026
 
 !!! tip "Ask the documentation chat"
     Have a question about Syboard? Ask the documentation chat at
     [sideborg.app/documentation/chat](https://sideborg.app/documentation/chat).
 
-Syboard is a governed agent harness that runs on NATS and Elasticsearch. Version 0.2 ships its node tools: one command,
-`syboard`, that prepares a Linux machine to be a Syboard node, checks the node against its checklist, and helps you look at it
-when something goes wrong.
+Syboard is a governed agent harness that runs on NATS and Elasticsearch. Version 0.3 ships its node tools and the harness's
+catalog: one command, `syboard`, that prepares a Linux machine to be a Syboard node, checks the node against its checklist, helps
+you look at it when something goes wrong, and lists every function of the harness and the processes of a node's lifecycle.
 
 ## Install
 
@@ -37,11 +37,19 @@ See [Installation](get-started/installation.md) for each system and how to check
 - [Verify a node](guides/verify-a-node.md): check each module of a node at three levels, present, running and working.
 - [Read a machine's log and its cloud server](guides/read-logs-and-cloud.md): find out what happened on a node, and how its
   cloud provider sees it.
+- [Read the harness's catalog](guides/read-the-catalog.md): list the harness's functions and the processes of a node's
+  lifecycle, and read any one of them in full.
+
+## Concepts
+
+- [How the harness and a node's lifecycle work](concepts/harness-and-lifecycle.md): the root node and its nodes, the harness's
+  functions, governance and decision cards, and the processes that take a node from a bare machine to a verified node.
 
 ## Reference
 
 - [CLI reference](reference/cli.md): every command, option, exit code, environment variable and file.
 - [Node requirements and checklist](reference/requirements.md): what a machine needs, and what `node verify` checks.
+- [Harness catalog](reference/catalog.md): every function of the harness and the four processes of a node's lifecycle.
 
 ## Resources
 

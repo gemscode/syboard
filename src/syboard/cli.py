@@ -8,7 +8,7 @@ import re
 import sys
 import time
 
-from . import __version__, cloud, node, verify
+from . import __version__, catalog, cloud, node, verify
 
 NAME_RE = re.compile(r"^[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?$")
 MARK = {"pass": "ok  ", "warn": "warn", "fail": "FAIL", "install": "add ", "set": "set "}
@@ -142,9 +142,24 @@ def cmd_cloud(args):
     return 0
 
 
+def cmd_catalog_list(args):
+    if args.json:
+        print(json.dumps(catalog.listing(args.kind), indent=1))
+    else:
+        print("\n".join(catalog.list_lines(args.kind)))
+    return 0
+
+
+def cmd_catalog_show(args):
+    e = catalog.find(" ".join(args.id))
+    print(json.dumps(catalog.show_json(e), indent=1) if args.json else "\n".join(catalog.show_lines(e)))
+    return 0
+
+
 def parser():
     ap = argparse.ArgumentParser(prog="syboard", description="Syboard's node tools: assess a machine, install a node's stores, "
-                                 "check a node against its checklist, read a node's log, read its cloud server.",
+                                 "check a node against its checklist, read a node's log, read its cloud server, and read the "
+                                 "harness's catalog.",
                                  epilog="Documentation: https://github.com/gemscode/syboard/tree/main/docs. "
                                         "Ask the documentation chat: https://sideborg.app/documentation/chat.")
     ap.add_argument("--version", action="version", version=f"syboard {__version__}")
@@ -192,6 +207,18 @@ def parser():
     c.add_argument("--env-file", help="a .env file that holds HETZNER_API_KEY (default: the environment variable)")
     c.add_argument("--json", action="store_true", help="print JSON")
     c.set_defaults(fn=cmd_cloud)
+
+    cg = sub.add_parser("catalog", help="the harness's catalog: its functions and the processes of a node's lifecycle (read only)"
+                        ).add_subparsers(dest="verb", required=True)
+    cl = cg.add_parser("list", help="list the harness's functions and processes, or one kind of them (read only)")
+    cl.add_argument("--kind", choices=list(catalog.KINDS), help="only the entries of this kind")
+    cl.add_argument("--json", action="store_true", help="print JSON")
+    cl.set_defaults(fn=cmd_catalog_list)
+    cs = cg.add_parser("show", help="one function or process in full: what it does, how it is called, its effect, its checks and what "
+                                    "uses it (read only)")
+    cs.add_argument("id", nargs="+", help="the entry's id (such as cli.node-deploy), its name (node deploy) or its id without the kind")
+    cs.add_argument("--json", action="store_true", help="print JSON")
+    cs.set_defaults(fn=cmd_catalog_show)
     return ap
 
 
@@ -199,11 +226,15 @@ def main(argv=None):
     args = parser().parse_args(argv)
     try:
         return args.fn(args)
-    except (node.NodeError, cloud.CloudError) as e:
+    except (node.NodeError, cloud.CloudError, catalog.CatalogError) as e:
         print(f"syboard: {e}", file=sys.stderr)
         return 1
     except KeyboardInterrupt:
         return 130
+    except BrokenPipeError:
+        # the reader stopped early (syboard ... | head): no traceback; standard output goes to /dev/null so the exit flush is quiet
+        os.dup2(os.open(os.devnull, os.O_WRONLY), sys.stdout.fileno())
+        return 141
 
 
 if __name__ == "__main__":

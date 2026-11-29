@@ -1,11 +1,11 @@
 ---
-version: 0.2.0
+version: 0.3.0
 updated: 2026-11-27
 ---
 
 # Read a machine's log and its cloud server
 
-Version 0.2.0 · Updated November 27, 2026
+Version 0.3.0 · Updated November 27, 2026
 
 When a node stops answering or misbehaves, two read-only commands tell you what happened: `syboard node journal` reads the
 machine's own log, and `syboard cloud` reads the server as Hetzner Cloud sees it.
